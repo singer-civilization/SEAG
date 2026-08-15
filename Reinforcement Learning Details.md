@@ -101,7 +101,7 @@ The RL state $s_i$ consists of this token/action sequence. It completely determi
 For local space $L_k$, let $\mathcal{V}_k$ be its vocabulary. Each action $a_i$ is encoded as
 
 $$
-x_i=\operatorname{OneHot}(a_i)\in\{0,1\}^{|\mathcal{V}_k|}.
+x_i=\mathrm{OneHot}(a_i)\in\{0,1\}^{|\mathcal{V}_k|}.
 $$
 
 The ordered vectors $(x_1,\ldots,x_i)$ are passed to the Actor and Critic LSTMs. Vocabulary IDs are deterministic within a run and are constructed in this order: grammar symbols, functions, tables, columns, operators, literal candidates, and EOF. Since schema symbols differ across local spaces, the input and output dimensions are $|\mathcal{V}_k|$, not a schema-independent constant.
