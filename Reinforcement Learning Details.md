@@ -251,11 +251,11 @@ For executable query $q$, let $r(q)$ be its measured runtime, $[t_{\mathrm{lo}},
 $$
 S_{\mathrm{time}}(q)=
 \begin{cases}
-+R_{\mathrm{hit}}, & t_{\mathrm{lo}}\le r(q)\le t_{\mathrm{hi}},\\[3pt]
++R_{\mathrm{hit}}, & t_{\mathrm{lo}}\le r(q)\le t_{\mathrm{hi}},
 -\alpha\dfrac{t_{\mathrm{lo}}-r(q)}{t_{\mathrm{lo}}},
 & r(q)<t_{\mathrm{lo}},\\[7pt]
 -\beta\dfrac{r(q)-t_{\mathrm{hi}}}{t_{\mathrm{hi}}},
-& t_{\mathrm{hi}}<r(q)\le t_{\mathrm{to}},\\[7pt]
+& t_{\mathrm{hi}}<r(q)\le t_{\mathrm{to}},
 -R_{\mathrm{to}}, & r(q)>t_{\mathrm{to}}.
 \end{cases}
 $$
