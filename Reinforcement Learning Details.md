@@ -141,7 +141,7 @@ If $z_{\theta}(s_i)$ denotes the Actor logits, the policy is
 
 $$
 \pi_{\theta}(a\mid s_i)
-=\operatorname{Softmax}\!\left(z_{\theta}(s_i)+m_i\right)_a.
+=\mathrm{Softmax}\!\left(z_{\theta}(s_i)+m_i\right)_a.
 $$
 
 Illegal actions therefore have exactly zero probability and do not require rejection after sampling.
@@ -191,7 +191,7 @@ $$
 z_{\theta}(s_i)=W_{\pi}h_i^{\pi}+b_{\pi},
 \qquad
 \pi_{\theta}(a\mid s_i)
-=\operatorname{Softmax}\!\left(z_{\theta}(s_i)+m_i\right)_a.
+=\mathrm{Softmax}\!\left(z_{\theta}(s_i)+m_i\right)_a.
 $$
 
 The Critic maps the state sequence to a scalar:
@@ -226,7 +226,7 @@ $$
 \mathcal{L}_{\pi}(\theta)
 =-\frac{1}{B}\sum_{i=1}^{B}
 \log\pi_{\theta}(a_i\mid s_i)\,
-\operatorname{stopgrad}(\delta_i)
+\mathrm{stopgrad}(\delta_i)
 -\lambda_H\mathcal{H}\!\left(\pi_{\theta}(\cdot\mid s_i)\right).
 $$
 
@@ -291,8 +291,8 @@ This score is distinct from the Critic. The Critic is a learned parametric estim
 Every completed query is parsed into a unified SELECT parse tree. Internal nodes denote grammar constructs and leaves denote concrete actions such as a table, column, operator, function, or literal. A leaf is identified by
 
 $$
-k(t_i)=\left(L_k,\operatorname{grammarPath}(t_i),
-\operatorname{tokenID}(t_i)\right).
+k(t_i)=\left(L_k,\mathrm{grammarPath}(t_i),
+\mathrm{tokenID}(t_i)\right).
 $$
 
 Thus, the same lexical token at different grammar positions is represented by different nodes. For example, MAX in a projection and MAX in a HAVING predicate are not pooled. Including the local-space identifier prevents unrelated table/join scopes from sharing evidence. <!-- AUTHOR VERIFY: local-space ID in actual key -->
@@ -310,19 +310,19 @@ $$
 
 Internal-node means are recomputed bottom-up from their observed children. Unseen nodes have neutral score zero until execution evidence becomes available. <!-- AUTHOR VERIFY: cold start -->
 
-For prefix $q_p$, let $\operatorname{tokens}(q_p)$ contain its grammar-position-aware tokens:
+For prefix $q_p$, let $\mathrm{tokens}(q_p)$ contain its grammar-position-aware tokens:
 
 $$
 S_{\mathrm{part}}(q_p)=
-\frac{1}{|\operatorname{tokens}(q_p)|}
-\sum_{t\in\operatorname{tokens}(q_p)}\mu_{k(t)}.
+\frac{1}{|\mathrm{tokens}(q_p)|}
+\sum_{t\in\mathrm{tokens}(q_p)}\mu_{k(t)}.
 $$
 
 At a nonterminal step, the RL reward is
 
 $$
 r_i=\lambda_{\mathrm{part}}\,
-\operatorname{clip}\!\left(
+\mathrm{clip}\!\left(
 S_{\mathrm{part}}(q_{1:i}),-R_{\mathrm{to}},R_{\mathrm{hit}}
 \right),
 $$
